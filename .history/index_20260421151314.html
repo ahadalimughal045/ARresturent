@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Ayaz Jewellers — Premium Gold & Diamond Jewellery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { 50:'#FFF9E6', 100:'#FFF0BF', 200:'#FFE080', 300:'#FFD040', 400:'#F5C518', 500:'#D4AF37', 600:'#B8960C', 700:'#8B6914', 800:'#5E4A1A', 900:'#3A2E10' },
+                        dark: { 50:'#18181b', 100:'#111114', 200:'#0c0c0f', 300:'#09090b' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #09090b; color: #fff; overflow-x: hidden; }
+        .font-display { font-family: 'Playfair Display', serif; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+        @keyframes pulse-gold { 0%,100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.4); } 70% { box-shadow: 0 0 0 15px rgba(212,175,55,0); } }
+        @keyframes slideDown { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes scaleIn { from { opacity:0; transform:scale(0.9); } to { opacity:1; transform:scale(1); } }
+
+        .animate-fadeInUp { animation: fadeInUp 0.7s ease forwards; }
+        .animate-fadeIn { animation: fadeIn 0.5s ease forwards; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-marquee { animation: marquee 25s linear infinite; }
+        .animate-scaleIn { animation: scaleIn 0.3s ease forwards; }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #D4AF37, #FFE080, #D4AF37, #FFE080, #D4AF37);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        .gold-border { border: 1px solid rgba(212,175,55,0.3); }
+        .gold-glow { box-shadow: 0 0 30px rgba(212,175,55,0.15); }
+        .gold-gradient { background: linear-gradient(135deg, #D4AF37, #F5C518, #D4AF37); }
+        .dark-gradient { background: linear-gradient(180deg, rgba(9,9,11,0) 0%, #09090b 100%); }
+
+        .card-hover { transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(212,175,55,0.15); }
+
+        .nav-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(9,9,11,0.85); }
+
+        /* Toast */
+        .toast { animation: slideDown 0.4s ease, fadeIn 0.4s ease; }
+
+        /* Modal */
+        .modal-overlay { transition: opacity 0.3s ease; }
+        .modal-content { animation: scaleIn 0.3s ease; }
+
+        /* Product Image Zoom */
+        .img-zoom { transition: transform 0.5s ease; }
+        .img-zoom:hover { transform: scale(1.08); }
+
+        /* Hide scrollbar for carousels */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08); }
+
+        /* Quantity buttons */
+        .qty-btn { transition: all 0.15s ease; }
+        .qty-btn:hover { background: #D4AF37; color: #000; }
+
+        /* WhatsApp float */
+        .whatsapp-float { animation: pulse-gold 2s infinite; }
+
+        /* Section reveal */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="bg-gold-500 text-black text-xs font-medium py-1.5 overflow-hidden">
+    <div class="animate-marquee whitespace-nowrap flex gap-16">
+        <span>✦ Grand Sale — Up to 30% OFF on Diamond Collection ✦</span>
+        <span>✦ Free Shipping on Orders Above PKR 50,000 ✦</span>
+        <span>✦ Lifetime Exchange Policy Available ✦</span>
+        <span>✦ BIS Hallmarked 22K Gold ✦</span>
+        <span>✦ Grand Sale — Up to 30% OFF on Diamond Collection ✦</span>
+        <span>✦ Free Shipping on Orders Above PKR 50,000 ✦</span>
+        <span>✦ Lifetime Exchange Policy Available ✦</span>
+        <span>✦ BIS Hallmarked 22K Gold ✦</span>
+    </div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<nav id="navbar" class="sticky top-0 z-50 nav-blur border-b border-white/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 gold-gradient rounded-full flex items-center justify-center">
+                    <span class="font-display text-black font-bold text-lg">A</span>
+                </div>
+                <div>
+                    <h1 class="font-display text-lg md:text-xl font-semibold text-white leading-tight">M.Ayaz</h1>
+                    <p class="text-[10px] tracking-[0.25em] text-gold-500 uppercase">Jewellers</p>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#home" class="text-sm text-zinc-300 hover:text-gold-500 transition-colors">Home</a>
+                <a href="#collections" class="text-sm text-zinc-300 hover:text-gold-500 transition-colors">Collections</a>
+                <a href="#products" class="text-sm text-zinc-300 hover:text-gold-500 transition-colors">Products</a>
+                <a href="#about" class="text-sm text-zinc-300 hover:text-gold-500 transition-colors">About</a>
+                <a href="#testimonials" class="text-sm text-zinc-300 hover:text-gold-500 transition-colors">Reviews</a>
+                <a href="#contact" class="text-sm text-zinc-300 hover:text-gold-500 transition-colors">Contact</a>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-3">
+                <!-- Search Toggle -->
+                <button onclick="toggleSearch()" class="p-2 rounded-full hover:bg-white/5 transition-colors" aria-label="Search">
+                    <i data-lucide="search" class="w-5 h-5 text-zinc-300"></i>
+                </button>
+                <!-- Wishlist -->
+                <button onclick="toggleWishlistPanel()" class="p-2 rounded-full hover:bg-white/5 transition-colors relative" aria-label="Wishlist">
+                    <i data-lucide="heart" class="w-5 h-5 text-zinc-300"></i>
+                    <span id="wishlistCount" class="absolute -top-1 -right-1 w-4 h-4 gold-gradient text-[10px] font-bold text-black rounded-full items-center justify-center hidden">0</span>
+                </button>
+                <!-- Cart -->
+                <button onclick="toggleCart()" class="p-2 rounded-full hover:bg-white/5 transition-colors relative" aria-label="Cart">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-zinc-300"></i>
+                    <span id="cartCount" class="absolute -top-1 -right-1 w-4 h-4 gold-gradient text-[10px] font-bold text-black rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+                <!-- Mobile Menu -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-full hover:bg-white/5 transition-colors" aria-label="Menu">
+                    <i data-lucide="menu" class="w-5 h-5 text-zinc-300" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div id="searchBar" class="hidden border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="relative">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500"></i>
+                <input type="text" id="searchInput" oninput="searchProducts()" placeholder="Search rings, necklaces, bangles, earrings..." class="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:border-gold-500/50 transition-colors">
+            </div>
+            <div id="searchResults" class="mt-3 hidden"></div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10">
+        <div class="px-4 py-4 space-y-1">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-3 px-4 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-gold-500 transition-all">Home</a>
+            <a href="#collections" onclick="toggleMobileMenu()" class="block py-3 px-4 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-gold-500 transition-all">Collections</a>
+            <a href="#products" onclick="toggleMobileMenu()" class="block py-3 px-4 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-gold-500 transition-all">Products</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-3 px-4 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-gold-500 transition-all">About</a>
+            <a href="#testimonials" onclick="toggleMobileMenu()" class="block py-3 px-4 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-gold-500 transition-all">Reviews</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-3 px-4 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-gold-500 transition-all">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="relative min-h-[90vh] md:min-h-screen flex items-center overflow-hidden">
+    <!-- BG Image -->
+    <div class="absolute inset-0">
+        <img src="https://picsum.photos/seed/goldjewelry1/1920/1080.jpg" class="w-full h-full object-cover opacity-30" alt="Hero">
+        <div class="absolute inset-0 bg-gradient-to-r from-dark-300 via-dark-300/90 to-dark-300/40"></div>
+        <div class="absolute inset-0 dark-gradient"></div>
+    </div>
+    <!-- Gold Particles -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-1 h-1 bg-gold-500 rounded-full animate-float" style="animation-delay:0s"></div>
+        <div class="absolute top-40 right-20 w-1.5 h-1.5 bg-gold-400 rounded-full animate-float" style="animation-delay:0.5s"></div>
+        <div class="absolute bottom-40 left-1/4 w-1 h-1 bg-gold-300 rounded-full animate-float" style="animation-delay:1s"></div>
+        <div class="absolute top-1/3 right-1/3 w-2 h-2 bg-gold-500/50 rounded-full animate-float" style="animation-delay:1.5s"></div>
+        <div class="absolute bottom-20 right-10 w-1 h-1 bg-gold-400 rounded-full animate-float" style="animation-delay:2s"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+        <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 gold-border rounded-full px-4 py-1.5 mb-6 animate-fadeInUp" style="animation-delay:0.1s">
+                <span class="w-2 h-2 bg-gold-500 rounded-full"></span>
+                <span class="text-xs text-gold-500 font-medium tracking-wide">ESTABLISHED SINCE 1985</span>
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 animate-fadeInUp" style="animation-delay:0.2s">
+                Timeless <br>
+                <span class="shimmer-text">Elegance</span><br>
+                in Every Piece
+            </h1>
+            <p class="text-lg md:text-xl text-zinc-400 font-light leading-relaxed mb-10 max-w-lg animate-fadeInUp" style="animation-delay:0.35s">
+                Discover handcrafted gold & diamond jewellery that celebrates your unique beauty. Tradition meets modern design.
+            </p>
+            <div class="flex flex-wrap gap-4 animate-fadeInUp" style="animation-delay:0.5s">
+                <a href="#products" class="gold-gradient text-black font-semibold px-8 py-3.5 rounded-xl hover:shadow-[0_0_30px_rgba(212,175,55,0.3)] transition-all duration-300 hover:scale-105">
+                    Shop Collection
+                </a>
+                <a href="#about" class="gold-border text-gold-500 font-medium px-8 py-3.5 rounded-xl hover:bg-gold-500/10 transition-all duration-300">
+                    Our Story
+                </a>
+            </div>
+            <!-- Gold Rate Ticker -->
+            <div class="mt-12 flex gap-6 animate-fadeInUp" style="animation-delay:0.65s">
+                <div class="glass rounded-xl px-5 py-3">
+                    <p class="text-[10px] text-zinc-500 uppercase tracking-wider">22K Gold</p>
+                    <p class="text-gold-500 font-semibold">PKR 28,500/g</p>
+                </div>
+                <div class="glass rounded-xl px-5 py-3">
+                    <p class="text-[10px] text-zinc-500 uppercase tracking-wider">24K Gold</p>
+                    <p class="text-gold-500 font-semibold">PKR 30,200/g</p>
+                </div>
+                <div class="glass rounded-xl px-5 py-3 hidden sm:block">
+                    <p class="text-[10px] text-zinc-500 uppercase tracking-wider">Silver</p>
+                    <p class="text-gold-500 font-semibold">PKR 320/g</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section id="collections" class="py-20 md:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <p class="text-gold-500 text-xs tracking-[0.2em] uppercase font-medium mb-3">Our Collections</p>
+            <h2 class="font-display text-3xl md:text-5xl font-bold">Explore by Category</h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 reveal">
+            <button onclick="filterProducts('all')" class="category-btn active group glass rounded-2xl p-6 text-center hover:border-gold-500/50 transition-all duration-300 card-hover" data-cat="all">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-gold-500"></i>
+                </div>
+                <p class="text-sm font-medium text-zinc-300 group-hover:text-white transition-colors">All</p>
+            </button>
+            <button onclick="filterProducts('rings')" class="category-btn group glass rounded-2xl p-6 text-center hover:border-gold-500/50 transition-all duration-300 card-hover" data-cat="rings">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
+                    <i data-lucide="circle" class="w-6 h-6 text-gold-500"></i>
+                </div>
+                <p class="text-sm font-medium text-zinc-300 group-hover:text-white transition-colors">Rings</p>
+            </button>
+            <button onclick="filterProducts('necklaces')" class="category-btn group glass rounded-2xl p-6 text-center hover:border-gold-500/50 transition-all duration-300 card-hover" data-cat="necklaces">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
+                    <i data-lucide="gem" class="w-6 h-6 text-gold-500"></i>
+                </div>
+                <p class="text-sm font-medium text-zinc-300 group-hover:text-white transition-colors">Necklaces</p>
+            </button>
+            <button onclick="filterProducts('earrings')" class="category-btn group glass rounded-2xl p-6 text-center hover:border-gold-500/50 transition-all duration-300 card-hover" data-cat="earrings">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
+                    <i data-lucide="star" class="w-6 h-6 text-gold-500"></i>
+                </div>
+                <p class="text-sm font-medium text-zinc-300 group-hover:text-white transition-colors">Earrings</p>
+            </button>
+            <button onclick="filterProducts('bangles')" class="category-btn group glass rounded-2xl p-6 text-center hover:border-gold-500/50 transition-all duration-300 card-hover" data-cat="bangles">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
+                    <i data-lucide="donut" class="w-6 h-6 text-gold-500"></i>
+                </div>
+                <p class="text-sm font-medium text-zinc-300 group-hover:text-white transition-colors">Bangles</p>
+            </button>
+            <button onclick="filterProducts('bracelets')" class="category-btn group glass rounded-2xl p-6 text-center hover:border-gold-500/50 transition-all duration-300 card-hover" data-cat="bracelets">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
+                    <i data-lucide="link" class="w-6 h-6 text-gold-500"></i>
+                </div>
+                <p class="text-sm font-medium text-zinc-300 group-hover:text-white transition-colors">Bracelets</p>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="products" class="py-20 md:py-28 relative">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gold-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-12 gap-4 reveal">
+            <div>
+                <p class="text-gold-500 text-xs tracking-[0.2em] uppercase font-medium mb-3">Curated For You</p>
+                <h2 class="font-display text-3xl md:text-5xl font-bold">Featured Products</h2>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="sortProducts('low')" class="sort-btn text-xs px-4 py-2 rounded-lg glass text-zinc-400 hover:text-gold-500 hover:border-gold-500/30 transition-all" data-sort="low">Low → High</button>
+                <button onclick="sortProducts('high')" class="sort-btn text-xs px-4 py-2 rounded-lg glass text-zinc-400 hover:text-gold-500 hover:border-gold-5
